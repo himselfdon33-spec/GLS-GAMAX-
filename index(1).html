@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061810">
+<title>DLS GAMAX — Login</title>
+<style>
+:root{--green:#42ef91;--muted:#a8c1b2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f5fff8;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 15% 15%,#1c7046 0,transparent 32%),radial-gradient(ellipse at 90% 90%,#12452e 0,transparent 35%),#061810}
+.top{height:74px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;background:#061810bb}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5affaa,#19a85e);color:#062015;font-size:22px}
+.top small{color:var(--muted);letter-spacing:2px}
+main{min-height:calc(100vh - 74px);display:grid;place-items:center;padding:35px 16px}
+.card{width:min(470px,100%);padding:34px;border:1px solid #ffffff25;border-radius:24px;background:linear-gradient(145deg,#123426f5,#0a2017f5);box-shadow:0 25px 90px #0009;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;width:220px;height:220px;right:-140px;top:-140px;border-radius:50%;background:#42ef9118}
+.kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);font-weight:800}
+h1{font-size:32px;margin:12px 0 8px}
+.intro{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 8px;color:#e4f2e9}
+input{width:100%;padding:14px 15px;border-radius:11px;border:1px solid #355b45;background:#071a11;color:#fff;outline:none;transition:.2s}
+input::placeholder{color:#718b7b}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #42ef9120}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:70px}
+.show{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--green);font-size:11px;font-weight:800;cursor:pointer}
+.login{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:linear-gradient(100deg,#57f5a0,#25c875);color:#052116;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 10px 28px #21ca7530;transition:transform .18s,filter .18s,box-shadow .18s;position:relative;overflow:hidden}
+.login:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 32px #21ca7550}
+.login:active{transform:translateY(1px) scale(.985);filter:brightness(.94)}
+.login:focus-visible{outline:3px solid white;outline-offset:3px}
+.login.loading{pointer-events:none;filter:saturate(.8)}
+.login.loading .btn-label{opacity:.0}
+.spinner{display:none;position:absolute;left:calc(50% - 10px);top:calc(50% - 10px);width:20px;height:20px;border:2px solid #05211655;border-top-color:#052116;border-radius:50%;animation:spin .7s linear infinite}
+.login.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error{min-height:18px;color:#ffb6aa;font-size:12px;margin-top:8px}
+.success{display:none;margin-top:14px;padding:12px;border:1px solid #42ef9155;border-radius:10px;background:#42ef9114;color:#aaffca;font-size:13px;text-align:center}
+.foot{font-size:11px;color:#819b8c;text-align:center;line-height:1.5;margin-top:20px}
+.dashboard{display:none;width:min(900px,100%)}
+.hero{padding:28px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(110deg,#164a30,#10271c);margin-bottom:20px}
+.hero h2{margin:10px 0;font-size:32px}
+.hero p{margin:0;color:#b8d0c0}
+.table-card{border:1px solid #285341;border-radius:16px;overflow:hidden;background:#0b2118}
+.table-title{padding:18px;font-weight:800}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:15px 18px}
+th{background:#173b2b;color:#b5dec5;font-size:11px;text-transform:uppercase}
+td{border-top:1px solid #ffffff12}
+.rank{color:var(--green);font-weight:900}
+td:last-child,th:last-child{text-align:right}
+.logout{margin-top:16px;padding:10px 14px;border:1px solid #42634f;border-radius:10px;background:transparent;color:white;cursor:pointer}
+@media(max-width:480px){.card{padding:25px}.top small{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">⚽</span><span>DLS GAMAX</span></div>
+  <small>FOOTBALL LEAGUE</small>
+</header>
+<main>
+  <section class="card" id="loginCard">
+    <div class="kicker">Manager access</div>
+    <h1>Welcome to DLS Gamax</h1>
+    <p class="intro">Enter your details below to access your football league.</p>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" required>
+      <label for="money">Money</label>
+      <input id="money" name="money" type="number" min="0" step="any" placeholder="Enter money amount" required>
+      <label for="idnumber">ID Number</label>
+      <input id="idnumber" name="idnumber" type="text" placeholder="Enter your ID number" required>
+      <label for="password">Password</label>
+      <div class="pass-wrap">
+        <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="show" id="showPassword" type="button">SHOW</button>
+      </div>
+      <div class="error" id="error" role="alert"></div>
+      <button class="login" id="loginButton" type="submit">
+        <span class="btn-label">LOGIN&nbsp; →</span><span class="spinner" aria-hidden="true"></span>
+      </button>
+      <div class="success" id="success" role="status">✓ Login successful! Opening your league…</div>
+    </form>
+    <p class="foot">Demo only. Do not enter real passwords or sensitive ID details. This page does not securely store or verify account information.</p>
+  </section>
+  <section class="dashboard" id="dashboard">
+    <div class="hero"><div class="kicker">Manager dashboard</div><h2>Welcome to DLS Gamax</h2><p>Your teams. Your table. Your competition.</p></div>
+    <div class="table-card">
+      <div class="table-title">🏆 League Table</div>
+      <table>
+        <thead><tr><th>Position</th><th>Team</th><th>Played</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td class="rank">1</td><td>Himself</td><td>0</td><td>0</td></tr>
+          <tr><td class="rank">2</td><td>Arsenal</td><td>0</td><td>0</td></tr>
+          <tr><td class="rank">3</td><td>Invisible</td><td>0</td><td>0</td></tr>
+          <tr><td class="rank">4</td><td>Invisible</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="logout" id="logout">Log out</button>
+  </section>
+</main>
+<script>
+const form=document.getElementById('loginForm');
+const loginCard=document.getElementById('loginCard');
+const dashboard=document.getElementById('dashboard');
+const password=document.getElementById('password');
+const error=document.getElementById('error');
+const button=document.getElementById('loginButton');
+const success=document.getElementById('success');
+
+document.getElementById('showPassword').addEventListener('click',()=>{
+  const reveal=password.type==='password';
+  password.type=reveal?'text':'password';
+  document.getElementById('showPassword').textContent=reveal?'HIDE':'SHOW';
+});
+
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!form.reportValidity()) return;
+  error.textContent='';
+  button.classList.add('loading');
+  button.setAttribute('aria-label','Logging in');
+  // Short demo feedback animation; no credentials are sent or saved.
+  window.setTimeout(()=>{
+    button.classList.remove('loading');
+    button.removeAttribute('aria-label');
+    success.style.display='block';
+    window.setTimeout(()=>{
+      loginCard.style.display='none';
+      dashboard.style.display='block';
+    },650);
+  },850);
+});
+
+document.getElementById('logout').addEventListener('click',()=>{
+  dashboard.style.display='none';
+  loginCard.style.display='block';
+  form.reset();
+  password.type='password';
+  document.getElementById('showPassword').textContent='SHOW';
+  success.style.display='none';
+});
+</script>
+</body>
+</html>
